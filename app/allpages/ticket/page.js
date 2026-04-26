@@ -362,10 +362,64 @@ const Ticket = () => {
                                             </div>
                                         </button>
                                     )) : (
-                                    <div className="text-center opacity-50 mt-4">
-                                        <FaReceipt className={`text-3xl mx-auto ${theme === "Dark" ? "text-white" : "text-black"}`} />
-                                        <p className="text-sm mt-2">Select Employee/ No Receipts </p>
-                                    </div>
+                                <div className="flex flex-col items-center justify-center py-16 w-full overflow-hidden animate-in fade-in duration-1000">
+    
+    {/* --- Animation Container --- */}
+    <div className="relative mb-10">
+        
+        {/* Soft Background Pulse (The System Rhythm) */}
+        <div className={`absolute inset-0 scale-150 blur-[50px] rounded-full opacity-20 animate-[pulse_4s_ease-in-out_infinite]
+            ${theme === "Dark" ? "bg-blue-400" : "bg-blue-600"}`}></div>
+
+        {/* Main Icon - "Paper Feed" vertical jitter animation */}
+        <div className="relative z-10 animate-[receiptFloat_3s_ease-in-out_infinite] group">
+            <FaReceipt
+                className={`text-6xl transition-transform duration-500 group-hover:scale-110 
+                ${theme === "Dark" ? "text-white/90" : "text-blue-700"}`}
+            />
+            
+            {/* Minimalist Accent - Corner Sparkle */}
+            <div className="absolute -top-1 -right-1 animate-pulse">
+                <div className={`w-3 h-3 rotate-45 ${theme === "Dark" ? "bg-blue-300" : "bg-blue-500"}`}></div>
+            </div>
+        </div>
+    </div>
+
+    {/* --- Text Section --- */}
+    <div className="text-center px-6">
+        
+        {/* EXACT Wording from your prompt */}
+        <h1 className={`text-xl sm:text-2xl font-black tracking-tight opacity-0 animate-[fadeInSlide_0.8s_ease-out_forwards]
+            ${theme === "Dark" ? "text-white" : "text-gray-900"}`}>
+            Select Employee / No Receipts
+        </h1>
+        
+        {/* Animated Underline Divider */}
+        <div className={`h-[3px] w-0 mx-auto my-4 bg-blue-500 animate-[growLine_1s_ease-in-out_0.5s_forwards]`}></div>
+
+        {/* High-End Subtext */}
+        <p className={`text-[10px] uppercase tracking-[0.3em] font-bold opacity-0 animate-[fadeInSlide_0.8s_ease-out_0.8s_forwards]
+            ${theme === "Dark" ? "text-gray-500" : "text-gray-400"}`}>
+            Transaction records are currently unavailable
+        </p>
+    </div>
+
+    {/* --- Custom Rhythm Keyframes --- */}
+    <style jsx>{`
+        @keyframes receiptFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(10px); filter: blur(5px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        @keyframes growLine {
+            from { width: 0; }
+            to { width: 60px; }
+        }
+    `}</style>
+</div>
                                 )}
                             </div>
                         </div>

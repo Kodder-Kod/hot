@@ -3,7 +3,7 @@ import "./globals.css";
 import Footer from "./componets/footer/page";
 
 export const metadata = {
-  title: "Point of Sale",
+  title: "Hotel Management System",
   description: "Created by Chisend",
 };
 
@@ -12,9 +12,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body
       >
-
         {children}
-   
       </body>
     </html>
   );

@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { ref, push, update, remove, set } from 'firebase/database';
 import { MdEmail } from "react-icons/md"
 import { db, } from "../../../config";
-import { FaUser, FaTerminal, FaClock, FaBox, FaList, FaFile, FaEject, FaProductHunt, FaBoxOpen, FaExpand, FaFolder, FaTags, FaUsers, FaShoppingCart, FaChartLine, FaBed, FaCheckCircle, FaCalendarCheck, FaTools, FaUserTag, FaUserAlt, FaDollarSign, FaHashtag, FaPhone, FaIdCard, FaMoneyBillWave, FaCalendarAlt } from "react-icons/fa";
+import { FaHotel, FaUser, FaTerminal, FaClock, FaBox, FaList, FaFile, FaEject, FaProductHunt, FaBoxOpen, FaExpand, FaFolder, FaTags, FaUsers, FaShoppingCart, FaChartLine, FaBed, FaCheckCircle, FaCalendarCheck, FaTools, FaUserTag, FaUserAlt, FaDollarSign, FaHashtag, FaPhone, FaIdCard, FaMoneyBillWave, FaCalendarAlt } from "react-icons/fa";
 import { useUserCategories, useUserCategoriesTotal } from "@/app/componets/zustand/categories";
 import { useUserAccountName, useUserEmail, useUserID, useUserName, useUserPhone } from "@/app/componets/zustand/profile";
 import { useUserItems, useUserItemsData, useUserItemsTotal } from "@/app/componets/zustand/items";
@@ -21,8 +21,6 @@ import { useUserRoom, useUserRoomTotal } from '@/app/componets/zustand/room';
 import { useUserRoomCategories, useUserRoomCategoriesTotal } from '@/app/componets/zustand/roomCategories';
 import { useUserReserved, useUserReservedData, useUserReservedTotal } from '@/app/componets/zustand/reserve';
 import { useUserCheckoutList, useUserCheckoutListData, useUserCheckoutListTotal } from '@/app/componets/zustand/checkoutList';
-
-
 
 
 const Accommodation = () => {
@@ -96,22 +94,22 @@ const Accommodation = () => {
   };
 
 
-let filteredItems = items || [];
+  let filteredItems = items || [];
 
-// First filter by category if selected
-if (selectedCategory) {
-  filteredItems = filteredItems.filter(
-    (item) => item.RoomCategory === selectedCategory
-  );
-}
+  // First filter by category if selected
+  if (selectedCategory) {
+    filteredItems = filteredItems.filter(
+      (item) => item.RoomCategory === selectedCategory
+    );
+  }
 
-// Then filter by search term if any
-if (searchTerm.trim() !== "") {
-  const q = searchTerm.toLowerCase();
-  filteredItems = filteredItems.filter(
-    (item) => (item.Name || "").toLowerCase().includes(q)
-  );
-}
+  // Then filter by search term if any
+  if (searchTerm.trim() !== "") {
+    const q = searchTerm.toLowerCase();
+    filteredItems = filteredItems.filter(
+      (item) => (item.Name || "").toLowerCase().includes(q)
+    );
+  }
 
 
   const [sendCheckoutModal, setSendCheckoutModal] = useState(false);
@@ -802,15 +800,15 @@ if (searchTerm.trim() !== "") {
     0
   );
   // Available = Stock - (Occupied + Reserved)
-const totalAvailableRooms = (items || []).reduce((acc, room) => {
-  const stock = Number(room.Stock || 0);
-  const occ = Number(room.Occupied || 0);
-  const res = Number(room.Reserved || 0);
-  return acc + Math.max(stock - occ - res, 0);
-}, 0);
+  const totalAvailableRooms = (items || []).reduce((acc, room) => {
+    const stock = Number(room.Stock || 0);
+    const occ = Number(room.Occupied || 0);
+    const res = Number(room.Reserved || 0);
+    return acc + Math.max(stock - occ - res, 0);
+  }, 0);
 
   // Guest count (if you track guests per room)
- // const totalGuestRooms = items.reduce((acc, room) => acc + (room.Guest ? 1 : 0), 0);
+  // const totalGuestRooms = items.reduce((acc, room) => acc + (room.Guest ? 1 : 0), 0);
 
 
   // Now plug the totals into reportData
@@ -2077,32 +2075,34 @@ const totalAvailableRooms = (items || []).reduce((acc, room) => {
 
               <div className="w-full flex flex-col items-center">
                 {/* Title */}
+
+
                 <div className="text-sm font-semibold mb-2 text-center">
                   Select Category
                 </div>
 
                 {/* Buttons */}
                 <div className="flex flex-wrap justify-center items-center gap-2 mb-2">
-              {categories && categories.map((category) => (
-  <button
-    key={category.id}
-    className={`font-bold py-1 px-3 rounded-xl text-xs my-1 sm:text-sm
+                  {categories && categories.map((category) => (
+                    <button
+                      key={category.id}
+                      className={`font-bold py-1 px-3 rounded-xl text-xs my-1 sm:text-sm
       transition-all duration-200
       ${selectedCategory === category.Name
-        ? 'bg-blue-600 text-white shadow-md'
-        : theme === "Dark"
-          ? "bg-gray-700 text-white"
-          : "bg-white text-gray-800 border border-gray-300 shadow-sm hover:shadow-md hover:bg-gray-100"
-      }`}
-    onClick={() => 
-      setSelectedCategory(
-        selectedCategory === category.Name ? "" : category.Name
-      )
-    }
-  >
-    {category.Name}
-  </button>
-))}
+                          ? 'bg-blue-600 text-white shadow-md'
+                          : theme === "Dark"
+                            ? "bg-gray-700 text-white"
+                            : "bg-white text-gray-800 border border-gray-300 shadow-sm hover:shadow-md hover:bg-gray-100"
+                        }`}
+                      onClick={() =>
+                        setSelectedCategory(
+                          selectedCategory === category.Name ? "" : category.Name
+                        )
+                      }
+                    >
+                      {category.Name}
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -2207,14 +2207,57 @@ const totalAvailableRooms = (items || []).reduce((acc, room) => {
 
               )}
 
-              {!filteredItems && (
-                <div>
-                  <div className="justify-center flex mt-20">
-                    <FaBoxOpen className={`text-4xl ${theme === "Dark" ? "text-white" : "text-black"}`} />
+              {(!filteredItems || filteredItems.length === 0) && (
+                <div className="flex flex-col items-center justify-center py-20 w-full overflow-hidden">
+
+                  {/* Accommodation Branding Animation */}
+                  <div className="relative mb-10">
+                    {/* Background "Aura" - slowly expands and contracts */}
+                    <div className={`absolute inset-0 scale-150 blur-[50px] opacity-20 animate-[pulse_4s_ease-in-out_infinite] 
+        ${theme === "Dark" ? "bg-blue-400" : "bg-blue-600"}`}></div>
+
+                    {/* Main Icon - Floating vertically */}
+                    <div className="relative z-10 animate-[float_3s_ease-in-out_infinite]">
+                      <FaHotel className={`text-7xl transition-all duration-500 hover:scale-110 
+          ${theme === "Dark" ? "text-white" : "text-blue-700"}`} />
+
+                      {/* The "Clean" Sparkle */}
+                      <div className="absolute -top-2 -right-2 animate-pulse">
+                        <div className={`w-3 h-3 rotate-45 ${theme === "Dark" ? "bg-blue-300" : "bg-blue-500"}`}></div>
+                      </div>
+                    </div>
                   </div>
-                  <div className="justify-center flex">
-                    <h1 className="text-md  sm:text-xl mt-2">No Items in the Inventory</h1>
+
+                  {/* Text Reveal Section */}
+                  <div className="text-center px-4">
+                    <h1 className={`text-xl sm:text-2xl font-black uppercase tracking-[0.3em] opacity-0 animate-[fadeInSlide_0.8s_ease-out_forwards]
+        ${theme === "Dark" ? "text-white" : "text-gray-900"}`}>
+                      No Room Yet
+                    </h1>
+
+                    <div className={`h-[2px] w-0 mx-auto my-3 bg-blue-500 animate-[growLine_1s_ease-in-out_0.5s_forwards]`}></div>
+
+                    <p className={`text-sm font-medium tracking-wide opacity-0 animate-[fadeInSlide_0.8s_ease-out_0.8s_forwards]
+        ${theme === "Dark" ? "text-blue-200/60" : "text-blue-800/60"}`}>
+                       Add your first Accommodation to get started.
+                    </p>
                   </div>
+
+                  {/* Custom Animations */}
+                  <style jsx>{`
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+      }
+      @keyframes fadeInSlide {
+        from { opacity: 0; transform: translateY(10px); filter: blur(5px); }
+        to { opacity: 1; transform: translateY(0); filter: blur(0); }
+      }
+      @keyframes growLine {
+        from { width: 0; }
+        to { width: 60px; }
+      }
+    `}</style>
                 </div>
               )}
             </section>

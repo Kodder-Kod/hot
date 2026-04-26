@@ -1106,12 +1106,50 @@ const Inventory = () => {
                             </div>
                         ))}
 
-                        {!categories &&
-                            <div className="flex flex-col items-center mt-20">
-                                <FaTags className={`text-4xl ${theme === "Dark" ? "text-white" : "text-black"}`} />
-                                <h1 className="text-lg mt-2">No Categories Added</h1>
+                        {!categories || categories.length == 0 && (
+                            <div className="flex flex-col items-center justify-center py-12 animate-in fade-in duration-700">
+                                {/* Animated Icon Container */}
+                                <div className="relative group">
+                                    {/* Soft Glow Background Pulse */}
+                                    <div className={`absolute inset-0 blur-2xl opacity-20 rounded-full animate-pulse 
+                                    ${theme === "Dark" ? "bg-blue-400" : "bg-blue-600"}`}></div>
+
+                                    {/* Floating Icon */}
+                                    <div className="relative justify-center flex sm:mt-20 animate-[bounce_3s_infinite] transition-transform duration-500 group-hover:scale-110">
+                                        <FaTags className={`text-7xl transition-all duration-500 hover:scale-110 
+          ${theme === "Dark" ? "text-white" : "text-blue-700"}`} />
+                                    </div>
+                                </div>
+
+                                {/* Animated Text */}
+                                <div className="flex flex-col items-center animate-[slideUp_0.8s_ease-out]">
+                                    <h1 className={`text-lg sm:text-xl font-bold tracking-tight mt-4 
+                                    ${theme === "Dark" ? "text-gray-200" : "text-gray-800"}`}>
+                                        No Categories Added
+                                    </h1>
+
+                                    {/* Decorative underline that expands */}
+                                    <div className="h-1 w-0 bg-blue-500 rounded-full mt-2 animate-[widthExpand_1s_ease-in-out_forwards]"></div>
+
+                                    <p className={`text-xs mt-3 opacity-60 uppercase tracking-[0.2em] font-semibold
+                                    ${theme === "Dark" ? "text-gray-400" : "text-gray-500"}`}>
+                                        Your inventory is waiting
+                                    </p>
+                                </div>
+
+                                {/* Custom Animation Keyframes (Add this to your globals.css or tailwind.config.js) */}
+                                <style jsx>{`
+                                @keyframes widthExpand {
+                                    from { width: 0; }
+                                    to { width: 40px; }
+                                }
+                                @keyframes slideUp {
+                                    from { opacity: 0; transform: translateY(20px); }
+                                    to { opacity: 1; transform: translateY(0); }
+                                }
+                            `}</style>
                             </div>
-                        }
+                        )}
                     </div>
                 </aside>
 
@@ -1188,8 +1226,6 @@ const Inventory = () => {
                             >
                                 Manage Orders
                             </button>
-
-
                         </div>
 
                         {/* Search Bar */}
@@ -1258,6 +1294,9 @@ const Inventory = () => {
                                 {category.Name}
                             </button>
                         ))}
+
+
+
                     </div>
 
                     {/* Scrollable Items Table */}
@@ -1394,12 +1433,58 @@ const Inventory = () => {
                                     ))}
                         </div>
 
+                        {(!filteredItems || filteredItems.length === 0) && (
+                            <div className="flex flex-col items-center justify-center py-20 w-full overflow-hidden">
 
+                                {/* Rhythm & Animation Container */}
+                                <div className="relative mb-10">
+                                    {/* Background "Heat/Steam" Pulse */}
+                                    <div className={`absolute inset-0 scale-150 blur-[60px] opacity-20 animate-[pulse_4s_ease-in-out_infinite] 
+        ${theme === "Dark" ? "bg-blue-400" : "bg-blue-600"}`}></div>
 
-                        {!filteredItems && (
-                            <div className="flex flex-col items-center mt-20">
-                                <FaBoxOpen className={`text-4xl ${theme === "Dark" ? "text-white" : "text-black"}`} />
-                                <h1 className="text-xl mt-2">No Items Added</h1>
+                                    {/* Main Icon - Floating Rhythm */}
+                                    <div className="relative z-10 animate-[float_3.5s_ease-in-out_infinite]">
+                                        <FaBoxOpen className={`text-7xl transition-all duration-500 hover:scale-110 
+          ${theme === "Dark" ? "text-white" : "text-blue-700"}`} />
+
+                                        {/* The "Fresh" Sparkle */}
+                                        <div className="absolute -top-2 -right-2 animate-pulse">
+                                            <div className={`w-3 h-3 rotate-45 ${theme === "Dark" ? "bg-blue-300" : "bg-blue-500"}`}></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Kitchen-Focused Wording */}
+                                <div className="text-center px-4">
+                                    <h1 className={`text-2xl sm:text-3xl font-black tracking-tight opacity-0 animate-[fadeInSlide_0.8s_ease-out_forwards]
+        ${theme === "Dark" ? "text-white" : "text-gray-900"}`}>
+                                        Your Store is Empty
+                                    </h1>
+
+                                    {/* The Growth Line */}
+                                    <div className={`h-[3px] w-0 mx-auto my-4 bg-blue-500 animate-[growLine_1s_ease-in-out_0.5s_forwards]`}></div>
+
+                                    <p className={`text-md font-medium max-w-xs mx-auto opacity-0 animate-[fadeInSlide_0.8s_ease-out_0.8s_forwards]
+        ${theme === "Dark" ? "text-gray-400" : "text-gray-500"}`}>
+                                        Let’s add your first item at the Store
+                                    </p>
+                                </div>
+
+                                {/* Consistent Keyframes */}
+                                <style jsx>{`
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+      }
+      @keyframes fadeInSlide {
+        from { opacity: 0; transform: translateY(15px); filter: blur(10px); }
+        to { opacity: 1; transform: translateY(0); filter: blur(0); }
+      }
+      @keyframes growLine {
+        from { width: 0; }
+        to { width: 80px; }
+      }
+    `}</style>
                             </div>
                         )}
                     </div>
@@ -1551,7 +1636,7 @@ const Inventory = () => {
                                                                 Receipt
                                                             </div>
 
-                                                             {/* Receive */}
+                                                            {/* Receive */}
 
 
                                                             {ticket.Approved === "N/A" && (

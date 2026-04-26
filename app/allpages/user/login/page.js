@@ -95,149 +95,154 @@ const LogIn = () => {
     const [showPassword, setShowPassword] = useState(false);
 
     return (
-        <div className={`flex items-center justify-center min-h-screen p-4
-            ${theme === "Dark" ? "bg-gradient-to-b from-[#0f1026] to-[#171941]" : "bg-gray-100"}`}>
+     <div className={`relative min-h-screen w-full flex items-center justify-center p-4 sm:p-6 overflow-hidden transition-colors duration-500
+${theme === "Dark" ? "bg-[#0f1026]" : "bg-gray-100"}`}>
 
-            <div className={`relative shadow-2xl rounded-3xl p-10 max-w-md w-full
-                ${theme === "Dark" ? "bg-gradient-to-b from-[#132962] to-[#0f1026]" : "bg-white"}`}>
+    {/* --- BACKGROUND DECORATION --- */}
+    <div className={`absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full blur-[120px] opacity-20 
+${theme === "Dark" ? "bg-blue-600" : "bg-blue-400"}`}></div>
 
-                {/* Logo */}
-                <div className="flex justify-center mb-6">
-                    <img src="/logo.png" alt="Logo" className="h-14 w-auto shadow-lg rounded-xl" />
-                </div>
+    <div className={`absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full blur-[100px] opacity-20 
+${theme === "Dark" ? "bg-indigo-800" : "bg-blue-300"}`}></div>
 
-                {/* App Title */}
-                <div className="flex justify-center mb-4">
-                    <h1 className={`text-xl font-extrabold ${theme === "Dark" ? "text-white" : "text-blue-700"}`}>
-                        Chisend POS
-                    </h1>
-                </div>
+    <div className="absolute top-20 right-[15%] w-16 sm:w-24 h-16 sm:h-24 border-4 border-blue-500/10 rounded-full animate-bounce" style={{ animationDuration: '6s' }}></div>
 
-                <h2 className={`text-lg font-semibold mb-6 text-center ${theme === "Dark" ? "text-gray-200" : "text-blue-600"}`}>
-                    Log In
-                </h2>
+    <div className="absolute bottom-40 left-[10%] w-12 sm:w-16 h-12 sm:h-16 border-2 border-indigo-500/20 rotate-45 animate-pulse"></div>
 
-                {/* INLINE ERROR */}
-                {errorMessage && (
-                    <div className="mb-4 p-3 bg-red-100 text-red-700 border border-red-400 rounded-xl shadow-sm">
-                        {errorMessage}
-                    </div>
-                )}
+    <div className={`absolute inset-0 opacity-[0.03] ${theme === "Dark" ? "invert" : ""}`}
+        style={{ backgroundImage: `url("https://www.transparenttextures.com/patterns/carbon-fibre.png")` }}>
+    </div>
 
-                <div className="space-y-4">
+    {/* --- MAIN LOGIN CARD --- */}
+    <div className={`relative z-10 shadow-2xl rounded-[2.5rem] p-6 sm:p-8 md:p-10 max-w-md w-full overflow-hidden backdrop-blur-sm
+${theme === "Dark"
+            ? "bg-gradient-to-b from-[#132962]/95 to-[#0f1026]/98 border border-white/10"
+            : "bg-white/90 border border-gray-200"}`}>
 
-                    {/* Email Input */}
-                    <div className="relative">
-                        <input
-                            type="email"
-                            placeholder="Email"
-                            className="w-full p-3 pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2 transition duration-300 border-2 border-black text-sm"
-                            style={{ color: "#000000" }}
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                        />
-                        <MdEmail className={`absolute left-4 top-1/2 transform -translate-y-1/2 text-xl
-                            ${theme === "Dark" ? "text-white/80" : "text-blue-600"}`} />
-                    </div>
+        <div className="absolute -top-24 -right-24 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl"></div>
 
-                    {/* Password Input */}
-                    <div className="relative">
-                        <input
-                            type={showPassword ? "text" : "password"}
-                            placeholder="Password"
-                            className="w-full p-3 pl-14 pr-12 rounded-xl shadow-inner focus:outline-none focus:ring-2 text-sm transition duration-300 border-2 border-black"
-                            style={{ color: "#000000" }}
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                        />
+        {/* Header */}
+        <div className="flex items-center gap-3 sm:gap-5 mb-8 sm:mb-12">
+            <div className="shrink-0 relative">
+                <div className="absolute inset-0 bg-blue-500 blur-md opacity-20"></div>
+                <img src="/logo.png" alt="Logo" className="relative h-10 sm:h-12 md:h-14 w-auto shadow-xl rounded-2xl" />
+            </div>
 
-                        {/* Left padlock icon */}
-                        <GiPadlock
-                            className={`absolute left-4 top-1/2 transform -translate-y-1/2 text-xl ${theme === "Dark" ? "text-white/80" : "text-blue-600"
-                                }`}
-                        />
+            <div className={`h-10 sm:h-12 w-[2px] rounded-full ${theme === "Dark" ? "bg-white/10" : "bg-blue-700/20"}`}></div>
 
-                        {/* Right eye icon */}
-                        <div
-                            className="absolute right-4 top-1/2 transform -translate-y-1/2 cursor-pointer text-xl"
-                            onClick={() => setShowPassword(!showPassword)}
-                        >
-                            {showPassword ? (
-                                <AiFillEyeInvisible
-                                    className={theme === "Dark" ? "text-white/80" : "text-black"}
-                                />
-                            ) : (
-                                <AiFillEye
-                                    className={theme === "Dark" ? "text-white/80" : "text-black"}
-                                />
-                            )}
-                        </div>
-                    </div>
+            <div>
+                <h1 className={`text-xs sm:text-sm md:text-xl font-black leading-tight uppercase tracking-[0.1em] ${theme === "Dark" ? "text-white" : "text-blue-700"}`}>
+                    Hotel<br />
+                    <span className="text-blue-500">Management System</span>
+                </h1>
+            </div>
+        </div>
 
+        {/* Title */}
+        <div className="mb-8 sm:mb-10">
+            <h2 className={`text-lg sm:text-xl md:text-3xl font-bold tracking-tight ${theme === "Dark" ? "text-white" : "text-gray-900"}`}>
+                Log In
+            </h2>
+            <div className="h-1 w-10 sm:w-12 bg-blue-500 mt-2 rounded-full"></div>
+            <p className={`text-xs sm:text-sm mt-3 sm:mt-4 font-medium ${theme === "Dark" ? "text-gray-400" : "text-gray-500"}`}>
+                Secure access to your portal.
+            </p>
+        </div>
 
-                    {/* Log In Button */}
-                    <div className="flex justify-center">
-                        <button
-                            onClick={LoginUser}
-                            className={`w-1/2 p-1 text-md font-semibold rounded-full text-white shadow-lg hover:shadow-xl transition-all duration-300
-                                ${theme === "Dark"
-                                    ? "bg-gradient-to-r from-blue-700 to-blue-500 hover:from-blue-500 hover:to-blue-700"
-                                    : "bg-gradient-to-r from-blue-600 to-blue-400 hover:from-blue-400 hover:to-blue-600"}`}>
-                            Log In
-                        </button>
-                    </div>
+        {/* Error */}
+        {errorMessage && (
+            <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-red-500/10 text-red-500 border-l-4 border-red-500 text-xs font-bold uppercase tracking-wider">
+                {errorMessage}
+            </div>
+        )}
 
-                </div>
+        <div className="space-y-5 sm:space-y-7">
 
-                {/* Links */}
-                <p className={`mt-6 text-center text-sm ${theme === "Dark" ? "text-gray-300" : "text-gray-600"}`}>
-                    Join us today.{" "}
-                    <Link href="/allpages/user/register" className="text-blue-500 hover:underline font-medium">
-                        Create your account
-                    </Link>
-                </p>
-
-                <div className="mt-3 text-center">
-                    <button onClick={handleForgotPassword} className="text-blue-500 hover:underline font-medium text-sm">
-                        Forgot Password?
-                    </button>
+            {/* Email */}
+            <div className="group">
+                <p className="text-xs sm:text-sm font-black mb-1 sm:mb-2 ml-1 opacity-50">STAFF EMAIL</p>
+                <div className="relative">
+                    <input
+                        type="email"
+                        placeholder="john.doe@hotel.com"
+                        className={`w-full bg-transparent p-3 sm:p-4 pl-10 sm:pl-12 rounded-2xl border text-xs sm:text-sm transition-all duration-500 outline-none
+${theme === "Dark"
+                                ? "border-white/5 focus:border-blue-500 focus:bg-white/5"
+                                : "border-black/5 focus:border-blue-700 focus:bg-gray-50"}`}
+                        style={{ color: theme === "Dark" ? "#FFFFFF" : "#000000" }}
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                    />
+                    <MdEmail className={`absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-lg sm:text-2xl group-focus-within:text-blue-500
+${theme === "Dark" ? "text-white/20" : "text-blue-600/40"}`} />
                 </div>
             </div>
 
-            {/* Forgot Password Modal */}
-            {isModalOpen && (
-                <div className="fixed inset-0 bg-black bg-opacity-80 flex justify-center items-center z-50">
-                    <div className="bg-white p-6 rounded-2xl shadow-2xl w-96">
-                        <h2 className="text-2xl font-bold mb-4 text-gray-900">Reset Password</h2>
-                        <p className="mb-4 text-gray-700">Enter your email to receive a reset link:</p>
+            {/* Password */}
+            <div className="group">
+                <div className="flex justify-between items-end mb-1 sm:mb-2 px-1">
+                    <p className="text-xs sm:text-sm font-black opacity-50">PASSWORD</p>
+                </div>
 
-                        <input
-                            type="email"
-                            placeholder="Email"
-                            className="w-full p-4 border border-gray-300 rounded-xl mb-4 focus:outline-none focus:ring-2  "
-                            value={forgotemail}
-                            style={{ color: "#000000" }}
-                            onChange={(e) => setForgetemail(e.target.value)}
-                        />
+                <div className="relative">
+                    <input
+                        type={showPassword ? "text" : "password"}
+                        placeholder="••••••••"
+                        className={`w-full bg-transparent p-3 sm:p-4 pl-10 sm:pl-12 pr-10 sm:pr-12 rounded-2xl border text-xs sm:text-sm transition-all duration-500 outline-none
+${theme === "Dark"
+                                ? "border-white/5 focus:border-blue-500 focus:bg-white/5"
+                                : "border-black/5 focus:border-blue-700 focus:bg-gray-50"}`}
+                        style={{ color: theme === "Dark" ? "#FFFFFF" : "#000000" }}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                    />
 
-                        <div className="flex justify-end space-x-3">
-                            <button
-                                onClick={closeModal}
-                                className="bg-red-700 px-5 py-2 rounded-xl hover:bg-red-500 text-white"
-                            >
-                                Cancel
-                            </button>
-                            <button
-                                onClick={changepassword}
-                                className="bg-blue-600 px-5 py-2 rounded-xl text-white hover:bg-blue-500"
-                            >
-                                Send Reset Link
-                            </button>
-                        </div>
+                    <GiPadlock className={`absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-lg sm:text-2xl group-focus-within:text-blue-500
+${theme === "Dark" ? "text-white/20" : "text-blue-600/40"}`} />
+
+                    <div
+                        className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 cursor-pointer text-lg sm:text-xl opacity-30 hover:opacity-100 transition-opacity"
+                        onClick={() => setShowPassword(!showPassword)}
+                    >
+                        {showPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
                     </div>
                 </div>
-            )}
+            </div>
+
+            {/* Button */}
+            <button
+                onClick={LoginUser}
+                className={`w-full group relative flex items-center justify-center p-3 sm:p-4 overflow-hidden font-black uppercase tracking-widest rounded-2xl shadow-[0_10px_30px_-10px_rgba(59,130,246,0.5)] transition-all hover:scale-[1.02] active:scale-95
+${theme === "Dark"
+                        ? "bg-gradient-to-r from-blue-700 to-blue-500"
+                        : "bg-gradient-to-r from-blue-600 to-blue-400"} text-white`}
+            >
+                <span className="relative z-10 mr-2 text-xs sm:text-sm">Authorize</span>
+                <div className="transition-transform duration-500 group-hover:translate-x-3">
+                    →
+                </div>
+            </button>
         </div>
+
+        {/* Lost Access */}
+        <button
+            onClick={handleForgotPassword}
+            className="mt-4 sm:mt-6 text-xs text-blue-500 hover:text-blue-400 font-black uppercase tracking-widest transition-colors block text-left"
+        >
+            Lost Access?
+        </button>
+
+        {/* Footer */}
+        <div className="mt-6 pt-6 sm:pt-8 border-t border-white/5 text-center">
+            <p className={`text-[10px] sm:text-[11px] uppercase tracking-widest ${theme === "Dark" ? "text-gray-500" : "text-gray-400"}`}>
+                Not registered?{" "}
+                <Link href="/allpages/user/register" className="text-blue-500 hover:text-blue-400 font-black transition-colors ml-1">
+                    Create Business Account
+                </Link>
+            </p>
+        </div>
+    </div>
+</div>
     );
 };
 

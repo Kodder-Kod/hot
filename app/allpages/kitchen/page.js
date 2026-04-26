@@ -707,48 +707,48 @@ const Kitchen = () => {
               <div className="w-full flex flex-col items-center">
                 {/* Title */}
                 <div className="text-sm font-semibold mb-2 text-center">
-                  Select Category
+                  Select Store
                 </div>
 
                 {/* Buttons */}
-            {/* Buttons */}
-<div className="flex flex-wrap justify-center items-center gap-2 mb-2">
-  {categories && categories.map((category) => (
-    <button
-      key={category.id}
-      className={`font-bold py-1 px-3 rounded-xl text-xs my-1 sm:text-sm
+                {/* Buttons */}
+                <div className="flex flex-wrap justify-center items-center gap-2 mb-2">
+                  {categories && categories.map((category) => (
+                    <button
+                      key={category.id}
+                      className={`font-bold py-1 px-3 rounded-xl text-xs my-1 sm:text-sm
         transition-all duration-200
         ${selectedCategory === category.Name
-          ? 'bg-blue-600 text-white shadow-md' // active
-          : theme === "Dark"
-            ? "bg-gray-700 text-white"
-            : "bg-white text-gray-800 border border-gray-300 shadow-sm hover:shadow-md hover:bg-gray-100"
-        }`}
-      onClick={() => 
-        setSelectedCategory(
-          selectedCategory === category.Name ? "" : category.Name
-        )
-      }
-    >
-      {category.Name}
-    </button>
-  ))}
+                          ? 'bg-blue-600 text-white shadow-md' // active
+                          : theme === "Dark"
+                            ? "bg-gray-700 text-white"
+                            : "bg-white text-gray-800 border border-gray-300 shadow-sm hover:shadow-md hover:bg-gray-100"
+                        }`}
+                      onClick={() =>
+                        setSelectedCategory(
+                          selectedCategory === category.Name ? "" : category.Name
+                        )
+                      }
+                    >
+                      {category.Name}
+                    </button>
+                  ))}
 
-  {/* Optional "All" button for clarity */}
-  <button
-    className={`font-bold py-1 px-3 rounded-xl text-xs my-1 sm:text-sm
+                  {/* Optional "All" button for clarity */}
+                  <button
+                    className={`font-bold py-1 px-3 rounded-xl text-xs my-1 sm:text-sm
       transition-all duration-200
-      ${selectedCategory === "" 
-        ? 'bg-blue-600 text-white shadow-md' 
-        : theme === "Dark"
-          ? "bg-gray-700 text-white"
-          : "bg-white text-gray-800 border border-gray-300 shadow-sm hover:shadow-md hover:bg-gray-100"
-      }`}
-    onClick={() => setSelectedCategory("")}
-  >
-    All
-  </button>
-</div>
+      ${selectedCategory === ""
+                        ? 'bg-blue-600 text-white shadow-md'
+                        : theme === "Dark"
+                          ? "bg-gray-700 text-white"
+                          : "bg-white text-gray-800 border border-gray-300 shadow-sm hover:shadow-md hover:bg-gray-100"
+                      }`}
+                    onClick={() => setSelectedCategory("")}
+                  >
+                    All
+                  </button>
+                </div>
               </div>
 
               {filteredItems && (
@@ -798,14 +798,58 @@ const Kitchen = () => {
               )}
 
 
-              {!filteredItems && (
-                <div>
-                  <div className="justify-center flex mt-20">
-                    <FaBoxOpen className={`text-4xl ${theme === "Dark" ? "text-white" : "text-black"}`} />
+              {(!filteredItems || filteredItems.length === 0) && (
+                <div className="flex flex-col items-center justify-center py-20 w-full overflow-hidden">
+
+                  {/* Rhythm & Animation Container */}
+                  <div className="relative mb-10">
+                    {/* Background "Heat/Steam" Pulse */}
+                    <div className={`absolute inset-0 scale-150 blur-[60px] opacity-20 animate-[pulse_4s_ease-in-out_infinite] 
+        ${theme === "Dark" ? "bg-blue-400" : "bg-blue-600"}`}></div>
+
+                    {/* Main Icon - Floating Rhythm */}
+                    <div className="relative z-10 animate-[float_3.5s_ease-in-out_infinite]">
+                      <FaBoxOpen className={`text-7xl transition-all duration-500 hover:scale-110 
+          ${theme === "Dark" ? "text-white" : "text-blue-700"}`} />
+
+                      {/* The "Fresh" Sparkle */}
+                      <div className="absolute -top-2 -right-2 animate-pulse">
+                        <div className={`w-3 h-3 rotate-45 ${theme === "Dark" ? "bg-blue-300" : "bg-blue-500"}`}></div>
+                      </div>
+                    </div>
                   </div>
-                  <div className="justify-center flex">
-                    <h1 className="text-md  sm:text-xl mt-2">No Items in the Inventory</h1>
+
+                  {/* Kitchen-Focused Wording */}
+                  <div className="text-center px-4">
+                    <h1 className={`text-2xl sm:text-3xl font-black tracking-tight opacity-0 animate-[fadeInSlide_0.8s_ease-out_forwards]
+        ${theme === "Dark" ? "text-white" : "text-gray-900"}`}>
+              Your Store is Empty
+                    </h1>
+
+                    {/* The Growth Line */}
+                    <div className={`h-[3px] w-0 mx-auto my-4 bg-blue-500 animate-[growLine_1s_ease-in-out_0.5s_forwards]`}></div>
+
+                    <p className={`text-md font-medium max-w-xs mx-auto opacity-0 animate-[fadeInSlide_0.8s_ease-out_0.8s_forwards]
+        ${theme === "Dark" ? "text-gray-400" : "text-gray-500"}`}>
+                    Let’s add your first item at the Store
+                    </p>
                   </div>
+
+                  {/* Consistent Keyframes */}
+                  <style jsx>{`
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+      }
+      @keyframes fadeInSlide {
+        from { opacity: 0; transform: translateY(15px); filter: blur(10px); }
+        to { opacity: 1; transform: translateY(0); filter: blur(0); }
+      }
+      @keyframes growLine {
+        from { width: 0; }
+        to { width: 80px; }
+      }
+    `}</style>
                 </div>
               )}
             </section>
@@ -1184,7 +1228,7 @@ const Kitchen = () => {
                 </section>
 
 
-                
+
               </div>
             </div>
           </div>

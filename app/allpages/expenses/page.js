@@ -2,7 +2,7 @@
 
 import { useUserTheme } from "@/app/componets/zustand/theme";
 import React, { useState, useEffect } from "react";
-import { FaPlus, FaFileExport, FaFolder, FaList, FaMoneyBillWave, FaTags, FaDollarSign, FaBoxOpen } from "react-icons/fa";
+import { FaWallet, FaPlus, FaFileExport, FaFolder, FaList, FaMoneyBillWave, FaTags, FaDollarSign, FaBoxOpen } from "react-icons/fa";
 import { db, } from "../../../config";
 import { ref, push, update, remove, set } from 'firebase/database';
 import { useUserAccountName, useUserID } from "@/app/componets/zustand/profile";
@@ -669,8 +669,8 @@ const Expenses = () => {
                                 <div
                                     key={item.id}
                                     className={`p-4 rounded-xl shadow-md border-l-4 border-blue-600 transition-all ${theme === "Dark"
-                                            ? "bg-gray-900 border-blue-800 text-gray-200"
-                                            : "bg-white text-gray-800"
+                                        ? "bg-gray-900 border-blue-800 text-gray-200"
+                                        : "bg-white text-gray-800"
                                         }`}
                                 >
                                     <div className="flex justify-between items-start mb-2">
@@ -717,8 +717,8 @@ const Expenses = () => {
                                                     );
                                                 }}
                                                 className={`py-1 px-2 mt-2 mx-2 rounded text-xs sm:text-sm ${theme === "Dark"
-                                                        ? "text-white bg-blue-800 hover:bg-blue-600"
-                                                        : "bg-blue-600 text-white hover:bg-blue-800"
+                                                    ? "text-white bg-blue-800 hover:bg-blue-600"
+                                                    : "bg-blue-600 text-white hover:bg-blue-800"
                                                     }`}
                                             >
                                                 Edit
@@ -730,8 +730,8 @@ const Expenses = () => {
                                                     roomDeletesetID(item.id);
                                                 }}
                                                 className={`px-2 py-1 mx-2 mt-2 rounded text-xs sm:text-sm ${theme === "Dark"
-                                                        ? "text-white bg-red-800 hover:bg-red-600"
-                                                        : "bg-red-600 text-white hover:bg-red-800"
+                                                    ? "text-white bg-red-800 hover:bg-red-600"
+                                                    : "bg-red-600 text-white hover:bg-red-800"
                                                     }`}
                                             >
                                                 Delete
@@ -741,10 +741,62 @@ const Expenses = () => {
                                 </div>
                             ))
                         ) : (
-                            <div>
-                                <p className="text-xl font-light opacity-50">
-                                    No reservations found in the system.
-                                </p>
+                            <div className="flex flex-col items-center justify-center py-24 w-full overflow-hidden animate-in fade-in duration-1000">
+
+                                {/* --- Animation Container --- */}
+                                <div className="relative mb-12">
+
+                                    {/* Soft Background Glow - The "Financial Rhythm" */}
+                                    <div className={`absolute inset-0 scale-[2] blur-[80px] opacity-20 animate-[pulse_6s_ease-in-out_infinite]
+            ${theme === "Dark" ? "bg-blue-400" : "bg-blue-600"}`}></div>
+
+                                    {/* Expense Icon - Smooth Vertical Slide Rhythm */}
+                                    <div className="relative z-10 animate-[expenseSlide_4s_ease-in-out_infinite] group">
+                                        <FaWallet
+                                            className={`text-7xl transition-all duration-700 group-hover:scale-110 
+                ${theme === "Dark" ? "text-white/90" : "text-blue-700"}`}
+                                        />
+
+                                        {/* Minimalist Accent - A small "Safe" indicator */}
+                                        <div className="absolute -bottom-1 -right-1">
+                                            <div className={`w-4 h-4 rounded-full border-2 ${theme === "Dark" ? "border-blue-300" : "border-blue-500"} animate-pulse`}></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* --- Text Section --- */}
+                                <div className="text-center px-4 max-w-md">
+
+                                    {/* Punchy Heading */}
+                                    <h1 className={`text-2xl sm:text-3xl font-black tracking-tight opacity-0 animate-[fadeInSlide_0.8s_ease-out_forwards]
+            ${theme === "Dark" ? "text-white" : "text-gray-900"}`}>
+                                        No Expenses
+                                    </h1>
+
+                                    {/* Decorative Divider - Grows to represent a balance line */}
+                                    <div className={`h-[3px] w-0 mx-auto my-5 bg-blue-500 animate-[growLine_1.2s_ease-in-out_0.4s_forwards]`}></div>
+
+                                    <p className={`text-sm font-medium leading-relaxed opacity-0 animate-[fadeInSlide_0.8s_ease-out_0.7s_forwards]
+            ${theme === "Dark" ? "text-gray-400" : "text-gray-500"}`}>
+                                        Your financial records are clear. Start tracking your outgoings by adding your first expense.
+                                    </p>
+                                </div>
+
+                                {/* --- Custom Rhythm Keyframes --- */}
+                                <style jsx>{`
+        @keyframes expenseSlide {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(20px); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        @keyframes growLine {
+            from { width: 0; }
+            to { width: 80px; }
+        }
+    `}</style>
                             </div>
                         )}
 

@@ -180,7 +180,7 @@ const Debt = () => {
 
                         sendModalFun()
                         sendSuccess()
-                            deleteTicket(userAccountName)
+                        deleteTicket(userAccountName)
                     }
                     catch {
                         console.log("did not send to DB")
@@ -232,7 +232,7 @@ const Debt = () => {
         }
     }
 
-    
+
     const hands = async () => {
         setCart([])
         setCart1(null)
@@ -314,11 +314,10 @@ const Debt = () => {
 
             {/* Main Layout */}
             {!receiptModal && (
-             <div
-  className={`flex flex-col lg:flex-row flex-grow p-1 md:w-3/4 w-full mx-auto ${
-    theme === "Dark" ? "text-white" : "bg-gray-100 text-black rounded-lg"
-  }`}
->
+                <div
+                    className={`flex flex-col lg:flex-row flex-grow p-1 md:w-3/4 w-full mx-auto ${theme === "Dark" ? "text-white" : "bg-gray-100 text-black rounded-lg"
+                        }`}
+                >
                     {/* LEFT COLUMN: Employees + Receipts Stacked */}
                     <aside className="border-r  sm:w-1/3 shadow-xl rounded-lg h-screen sm:h-screen flex flex-col overflow-hidden">
 
@@ -352,13 +351,63 @@ const Debt = () => {
 
                                         ))
                                     ) : (
-                                        <div className="flex items-center justify-center opacity-50 w-full">
-                                            <FaUsers
-                                                className={`text-3xl mr-2 ${theme === "Dark" ? "text-white" : "text-black"
-                                                    }`}
-                                            />
-                                            <p className="text-sm">No Employee Added</p>
-                                        </div>
+                                     <div className="flex flex-col items-center justify-center py-20 w-full overflow-hidden animate-in fade-in duration-700">
+    
+    {/* --- Animation Container --- */}
+    <div className="relative mb-10 group">
+        
+        {/* Soft Ambient "Breathing" Glow (Rhythm) */}
+        <div className={`absolute inset-0 scale-150 blur-[50px] rounded-full opacity-20 animate-[pulse_4s_ease-in-out_infinite]
+            ${theme === "Dark" ? "bg-blue-400" : "bg-blue-600"}`}></div>
+
+        {/* Floating Icon with a subtle wiggle on hover */}
+        <div className="relative z-10 animate-[float_3s_ease-in-out_infinite] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3">
+            <FaUsers
+                className={`text-7xl ${theme === "Dark" ? "text-white" : "text-blue-700"}`}
+            />
+            
+            {/* Minimalist Accent (Pulsing Dot) */}
+            <div className="absolute -bottom-2 -right-2">
+                <div className={`w-4 h-4 rounded-full animate-ping ${theme === "Dark" ? "bg-blue-300" : "bg-blue-500"}`}></div>
+            </div>
+        </div>
+    </div>
+
+    {/* --- Text Section with Staggered Reveal --- */}
+    <div className="text-center px-4 space-y-4">
+        
+        {/* EXACT Wording, modernized styling */}
+        <h1 className={`text-2xl sm:text-3xl font-black tracking-tight opacity-0 animate-[fadeInSlide_0.8s_ease-out_forwards]
+            ${theme === "Dark" ? "text-white" : "text-gray-900"}`}>
+            No Employee Added
+        </h1>
+        
+        {/* Expanding Decorative Line */}
+        <div className={`h-[3px] w-0 mx-auto bg-blue-500 animate-[growLine_1s_ease-in-out_0.5s_forwards]`}></div>
+
+        {/* Optional Context Slogan (Matching the modern vibe) */}
+        <p className={`text-md font-medium max-w-xs mx-auto opacity-0 animate-[fadeInSlide_0.8s_ease-out_0.8s_forwards]
+            ${theme === "Dark" ? "text-gray-400" : "text-gray-500"}`}>
+            Your staff registry is empty. Add your first team member to begin.
+        </p>
+    </div>
+
+    {/* --- Custom Animation Keyframes --- */}
+    <style jsx>{`
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(15px); filter: blur(5px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        @keyframes growLine {
+            from { width: 0; }
+            to { width: 80px; }
+        }
+    `}</style>
+</div>
                                     )}
                                 </div>
                             </div>
@@ -388,8 +437,8 @@ const Debt = () => {
                                                     )
                                                 }
                                                 className={`flex flex-row justify-between items-center p-2 rounded shadow-sm ${theme === "Dark"
-                                                        ? "border border-blue-800"
-                                                        : "bg-white hover:bg-blue-200"
+                                                    ? "border border-blue-800"
+                                                    : "bg-white hover:bg-blue-200"
                                                     }`}
                                             >
                                                 <p className="text-xs sm:text-sm text-left">
@@ -405,8 +454,8 @@ const Debt = () => {
                                                         setReceiptModal(true);
                                                     }}
                                                     className={`py-1 px-3 rounded text-xs ${theme === "Dark"
-                                                            ? "text-white bg-blue-800 hover:bg-blue-600"
-                                                            : "bg-blue-600 text-white hover:bg-blue-800"
+                                                        ? "text-white bg-blue-800 hover:bg-blue-600"
+                                                        : "bg-blue-600 text-white hover:bg-blue-800"
                                                         }`}
                                                 >
                                                     Receipt
@@ -414,13 +463,66 @@ const Debt = () => {
                                             </button>
                                         ))
                                 ) : (
-                                    <div className="text-center opacity-50 mt-4">
-                                        <FaExclamationCircle
-                                            className={`text-3xl mx-auto ${theme === "Dark" ? "text-white" : "text-black"
-                                                }`}
-                                        />
-                                        <p className="text-sm mt-2">Select Employee / No Debts</p>
-                                    </div>
+                               <div className="flex flex-col items-center justify-center py-16 w-full overflow-hidden animate-in fade-in duration-1000">
+    
+    {/* --- Animation Container --- */}
+    <div className="relative mb-10">
+        
+        {/* The "Orbit" Ring - a subtle rotating border that feels like "Scanning/Waiting" */}
+        <div className={`absolute inset-0 -m-4 rounded-full border-2 border-dashed opacity-20 animate-[spin_8s_linear_infinite]
+            ${theme === "Dark" ? "border-blue-400" : "border-blue-600"}`}></div>
+
+        {/* Deep Ambient Glow */}
+        <div className={`absolute inset-0 scale-125 blur-[45px] rounded-full opacity-10 animate-pulse
+            ${theme === "Dark" ? "bg-indigo-400" : "bg-blue-600"}`}></div>
+
+        {/* Main Icon - Soft Breathing Animation */}
+        <div className="relative z-10 animate-[softBreath_4s_ease-in-out_infinite]">
+            <FaExclamationCircle
+                className={`text-6xl ${theme === "Dark" ? "text-white" : "text-blue-700"}`}
+            />
+            
+            {/* Minimalist Status Indicator */}
+            <div className="absolute top-0 right-0">
+                <div className={`w-3 h-3 rounded-full ${theme === "Dark" ? "bg-blue-400" : "bg-blue-500"} shadow-lg shadow-blue-500/50`}></div>
+            </div>
+        </div>
+    </div>
+
+    {/* --- Text Section --- */}
+    <div className="text-center px-6">
+        
+        {/* Your Exact Wording */}
+        <h1 className={`text-xl sm:text-2xl font-black tracking-tight opacity-0 animate-[fadeInSlide_0.8s_ease-out_forwards]
+            ${theme === "Dark" ? "text-white" : "text-gray-900"}`}>
+            Select Employee / No Debts
+        </h1>
+        
+        {/* Rhythm Divider */}
+        <div className={`h-[3px] w-0 mx-auto my-4 bg-blue-500 animate-[growLine_1s_ease-in-out_0.5s_forwards]`}></div>
+
+        <p className={`text-xs uppercase tracking-[0.2em] font-bold opacity-0 animate-[fadeInSlide_0.8s_ease-out_0.8s_forwards]
+            ${theme === "Dark" ? "text-gray-500" : "text-gray-400"}`}>
+            Awaiting selection to display records
+        </p>
+    </div>
+
+    {/* --- Custom Rhythm Keyframes --- */}
+    <style jsx>{`
+        @keyframes softBreath {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes growLine {
+            from { width: 0; }
+            to { width: 50px; }
+        }
+    `}</style>
+</div>
                                 )}
                             </div>
                         </div>
@@ -462,8 +564,8 @@ const Debt = () => {
                                                 <tr
                                                     key={item.id}
                                                     className={`text-xs sm:text-sm ${theme === "Dark"
-                                                            ? "hover:bg-blue-900/40"
-                                                            : "bg-white border border-gray-300 hover:bg-blue-100"
+                                                        ? "hover:bg-blue-900/40"
+                                                        : "bg-white border border-gray-300 hover:bg-blue-100"
                                                         }`}
                                                 >
                                                     <td className={`px-4 py-2 text-center border ${theme === "Dark" ? "border-blue-800" : "border-gray-300"}`}>
@@ -488,8 +590,8 @@ const Debt = () => {
                             <div className="flex justify-end mt-4">
                                 <button
                                     className={`py-2 px-7 rounded-lg text-xs sm:text-base ${theme === "Dark"
-                                            ? "text-white bg-green-800 hover:bg-green-600"
-                                            : "bg-green-600 text-white hover:bg-green-800 shadow-lg"
+                                        ? "text-white bg-green-800 hover:bg-green-600"
+                                        : "bg-green-600 text-white hover:bg-green-800 shadow-lg"
                                         }`}
                                     onClick={() => sendFunction()}
                                 >

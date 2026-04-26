@@ -118,163 +118,182 @@ const Register = () => {
   };
 
   return (
-    <div className={`flex items-center justify-center min-h-screen p-4
-      ${theme === "Dark" ? "bg-gradient-to-b from-[#0f1026] to-[#171941]" : "bg-gray-100"}`}>
+  <div className={`relative min-h-screen w-full flex items-center justify-center p-4 sm:p-6 overflow-hidden transition-colors duration-500
+${theme === "Dark" ? "bg-[#0f1026]" : "bg-gray-100"}`}>
 
-      <div className={`relative shadow-2xl rounded-3xl p-10 max-w-md w-full 
-        ${theme === "Dark"
-          ? "bg-gradient-to-b from-[#132962] to-[#0f1026]"
-          : "bg-white"}`}>
+    {/* --- BACKGROUND DECORATION --- */}
+    <div className={`absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full blur-[120px] opacity-20 
+${theme === "Dark" ? "bg-blue-600" : "bg-blue-400"}`}></div>
 
-        {/* Logo */}
-        <div className="flex justify-center mb-6">
-          <img src="/logo.png" alt="Logo" className="h-14 w-auto shadow-lg rounded-xl" />
+    <div className={`absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full blur-[100px] opacity-20 
+${theme === "Dark" ? "bg-indigo-800" : "bg-blue-300"}`}></div>
+
+    {/* --- MAIN CARD --- */}
+    <div className={`relative z-10 shadow-2xl rounded-[2.5rem] p-5 sm:p-7 md:p-8 max-w-lg w-full overflow-hidden backdrop-blur-sm
+${theme === "Dark"
+            ? "bg-gradient-to-b from-[#132962]/95 to-[#0f1026]/98 border border-white/10"
+            : "bg-white/90 border border-gray-200"}`}>
+
+        <div className="absolute -top-24 -right-24 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl"></div>
+
+        {/* Header */}
+        <div className="flex items-center gap-3 sm:gap-5 mb-6 sm:mb-8">
+            <div className="shrink-0 relative">
+                <div className="absolute inset-0 bg-blue-500 blur-md opacity-20"></div>
+                <img src="/logo.png" alt="Logo" className="relative h-10 sm:h-12 w-auto shadow-xl rounded-2xl" />
+            </div>
+
+            <div className={`h-8 sm:h-10 w-[2px] rounded-full ${theme === "Dark" ? "bg-white/10" : "bg-blue-700/20"}`}></div>
+
+            <div>
+                <h1 className={`text-xs sm:text-sm md:text-lg font-black leading-tight uppercase tracking-[0.1em] ${theme === "Dark" ? "text-white" : "text-blue-700"}`}>
+                    Hotel<br />
+                    <span className="text-blue-500">Management System</span>
+                </h1>
+            </div>
         </div>
 
         {/* Title */}
-        <div className="flex justify-center mb-4">
-          <h1 className={`text-xl font-extrabold 
-            ${theme === "Dark" ? "text-white" : "text-blue-700"}`}>Chisend POS</h1>
+        <div className="mb-5 sm:mb-6">
+            <h2 className={`text-lg sm:text-xl md:text-2xl font-bold tracking-tight ${theme === "Dark" ? "text-white" : "text-gray-900"}`}>
+                Create Business Account
+            </h2>
+            <p className={`text-xs mt-2 font-medium ${theme === "Dark" ? "text-gray-400" : "text-gray-500"}`}>
+                Register your business to start managing your property.
+            </p>
         </div>
-
-        <h2 className={`text-lg font-semibold mb-6 text-center
-          ${theme === "Dark" ? "text-gray-200" : "text-blue-600"}`}>
-          Create an Account
-        </h2>
 
         {/* Error */}
         {errorMessage && (
-          <div className="mb-4 p-3 rounded-xl bg-red-100 text-red-700 border border-red-400 shadow-sm">
-            {errorMessage}
-          </div>
+            <div className="mb-4 sm:mb-6 p-3 bg-red-500/10 text-red-500 border-l-4 border-red-500 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+                {errorMessage}
+            </div>
         )}
 
-        <div className="space-y-4">
-          {/* Name */}
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Company Name"
-              className="w-full p-3 text-sm pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2   transition duration-300 border-2  border-black"
-              style={{ color: "#000000" }}
-              value={adminName}
-              onChange={(e) => setAdminName(e.target.value)}
-            />
-            <FaBuilding className={`absolute left-4 top-1/2 transform -translate-y-1/2 text-xl 
-              ${theme === "Dark" ? "text-white/80" : "text-blue-600"}`} />
-          </div>
-          {/* Phone */}
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Business Phone Number"
-              className="w-full p-3 text-sm pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2   transition duration-300 border-2  border-black"
-              style={{ color: "#000000" }}
-              value={adminPhone}
-              onChange={(e) => setAdminPhone(e.target.value)}
-            />
-            <FaPhoneAlt className={`absolute left-4 top-1/2 transform -translate-y-1/2 text-xl
-              ${theme === "Dark" ? "text-white/80" : "text-blue-600"}`} />
-          </div>
+        {/* FORM */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
 
-          {/* Email */}
-          <div className="relative">
-            <input
-              type="email"
-              placeholder="Enter Email"
-              className="w-full p-3 text-sm pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2   transition duration-300 border-2  border-black"
-              style={{ color: "#000000" }}
-              value={adminEmail}
-              onChange={(e) => setAdminEmail(e.target.value)}
-            />
-            <MdEmail className={`absolute left-4 top-1/2 transform -translate-y-1/2 text-xl
-              ${theme === "Dark" ? "text-white/80" : "text-blue-600"}`} />
-          </div>
+            {/* INPUT TEMPLATE STYLE APPLIED BELOW */}
 
-          {/* Name */}
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Enter Business Owner Name"
-              className="w-full p-3 text-sm pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2   transition duration-300 border-2  border-black"
-              style={{ color: "#000000" }}
-              value={adminRealName}
-              onChange={(e) => setAdminRealName(e.target.value)}
-            />
-            <FaUser className={`absolute left-4 top-1/2 transform -translate-y-1/2 text-xl 
-              ${theme === "Dark" ? "text-white/80" : "text-blue-600"}`} />
-          </div>
-
-          {/* Password */}
-          <div className="relative">
-            <input
-              type={showPassword ? "text" : "password"}
-              placeholder="Password ... 6+ characters"
-              className="w-full p-3 pl-14 pr-12 rounded-xl shadow-inner focus:outline-none focus:ring-2 text-sm transition duration-300 border-2 border-black"
-              style={{ color: "#000000" }}
-              value={adminPassword}
-              onChange={(e) => setAdminPassword(e.target.value)}
-            />
-
-            {/* Left padlock icon */}
-            <GiPadlock
-              className={`absolute left-4 top-1/2 transform -translate-y-1/2 text-xl ${theme === "Dark" ? "text-white/80" : "text-blue-600"
-                }`}
-            />
-
-            {/* Right eye icon */}
-            <div
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 cursor-pointer text-xl"
-              onClick={() => setShowPassword(!showPassword)}
-            >
-              {showPassword ? (
-                <AiFillEyeInvisible
-                  className={theme === "Dark" ? "text-white/80" : "text-black"}
-                />
-              ) : (
-                <AiFillEye
-                  className={theme === "Dark" ? "text-white/80" : "text-black"}
-                />
-              )}
+            {/* Company */}
+            <div className="group">
+                <label className="block text-[10px] sm:text-xs uppercase tracking-widest font-black mb-1 opacity-50 ml-1">Company</label>
+                <div className="relative">
+                    <input type="text" placeholder="Hotel Name"
+                        className={`w-full bg-transparent p-2.5 sm:p-3 pl-9 sm:pl-10 rounded-xl border-b-2 text-xs sm:text-sm transition-all duration-500 outline-none
+${theme === "Dark" ? "border-white/10 focus:border-blue-500 bg-white/5" : "border-black/5 focus:border-blue-700 bg-gray-50"}`}
+                        style={{ color: theme === "Dark" ? "#FFFFFF" : "#000000" }}
+                        value={adminName}
+                        onChange={(e) => setAdminName(e.target.value)}
+                    />
+                    <FaBuilding className={`absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-sm sm:text-lg group-focus-within:text-blue-500
+${theme === "Dark" ? "text-white/20" : "text-blue-600/40"}`} />
+                </div>
             </div>
-          </div>
 
-          {/* Confirm Password */}
-          <div className="relative">  
-            <input
-              type="password"
-              placeholder="Confirm Password"
-              className="w-full p-3 text-sm pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2   transition duration-300 border-2  border-black"
-              style={{ color: "#000000" }}
-              value={confirmpass}
-              onChange={(e) => setConfirmpass(e.target.value)}
-            />
-            <GiDialPadlock className={`absolute left-4 top-1/2 transform -translate-y-1/2 text-xl
-              ${theme === "Dark" ? "text-white/80" : "text-blue-600"}`} />
-          </div>
+            {/* Phone */}
+            <div className="group">
+                <label className="block text-[10px] sm:text-xs uppercase tracking-widest font-black mb-1 opacity-50 ml-1">Phone</label>
+                <div className="relative">
+                    <input type="text" placeholder="Enter Phone Number"
+                        className={`w-full bg-transparent p-2.5 sm:p-3 pl-9 sm:pl-10 rounded-xl border-b-2 text-xs sm:text-sm outline-none
+${theme === "Dark" ? "border-white/10 focus:border-blue-500 bg-white/5" : "border-black/5 focus:border-blue-700 bg-gray-50"}`}
+                        style={{ color: theme === "Dark" ? "#FFFFFF" : "#000000" }}
+                        value={adminPhone}
+                        onChange={(e) => setAdminPhone(e.target.value)}
+                    />
+                    <FaPhoneAlt className={`absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-sm sm:text-lg group-focus-within:text-blue-500
+${theme === "Dark" ? "text-white/20" : "text-blue-600/40"}`} />
+                </div>
+            </div>
 
-          {/* Register Button */}
-          <div className="flex justify-center">
-            <button
-              onClick={registerUser}
-              className={`w-1/2 p-2 text-sm font-semibold rounded-full text-white shadow-lg hover:shadow-xl transition-all duration-300
-                ${theme === "Dark" ? "bg-gradient-to-r from-blue-700 to-blue-500 hover:from-blue-500 hover:to-blue-700"
-                  : "bg-gradient-to-r from-blue-600 to-blue-400 hover:from-blue-400 hover:to-blue-600"}`}>
-              Register
-            </button>
-          </div>
+            {/* Owner */}
+            <div className="group">
+                <label className="block text-[10px] sm:text-xs uppercase tracking-widest font-black mb-1 opacity-50 ml-1">Owner Name</label>
+                <div className="relative">
+                    <input type="text" placeholder="Full Name"
+                        className={`w-full bg-transparent p-2.5 sm:p-3 pl-9 sm:pl-10 rounded-xl border-b-2 text-xs sm:text-sm outline-none
+${theme === "Dark" ? "border-white/10 focus:border-blue-500 bg-white/5" : "border-black/5 focus:border-blue-700 bg-gray-50"}`}
+                        value={adminRealName}
+                        onChange={(e) => setAdminRealName(e.target.value)}
+                    />
+                    <FaUser className={`absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-sm sm:text-lg group-focus-within:text-blue-500
+${theme === "Dark" ? "text-white/20" : "text-blue-600/40"}`} />
+                </div>
+            </div>
+
+            {/* Email */}
+            <div className="group">
+                <label className="block text-[10px] sm:text-xs uppercase tracking-widest font-black mb-1 opacity-50 ml-1">Email</label>
+                <div className="relative">
+                    <input type="email" placeholder="admin@hotel.com"
+                        className={`w-full bg-transparent p-2.5 sm:p-3 pl-9 sm:pl-10 rounded-xl border-b-2 text-xs sm:text-sm outline-none
+${theme === "Dark" ? "border-white/10 focus:border-blue-500 bg-white/5" : "border-black/5 focus:border-blue-700 bg-gray-50"}`}
+                        value={adminEmail}
+                        onChange={(e) => setAdminEmail(e.target.value)}
+                    />
+                    <MdEmail className={`absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-sm sm:text-lg group-focus-within:text-blue-500
+${theme === "Dark" ? "text-white/20" : "text-blue-600/40"}`} />
+                </div>
+            </div>
+
+            {/* Password */}
+            <div className="group">
+                <label className="block text-[10px] sm:text-xs uppercase tracking-widest font-black mb-1 opacity-50 ml-1">Password</label>
+                <div className="relative">
+                    <input type={showPassword ? "text" : "password"} placeholder="6+ chars"
+                        className={`w-full bg-transparent p-2.5 sm:p-3 pl-9 sm:pl-10 pr-9 sm:pr-10 rounded-xl border-b-2 text-xs sm:text-sm outline-none
+${theme === "Dark" ? "border-white/10 focus:border-blue-500 bg-white/5" : "border-black/5 focus:border-blue-700 bg-gray-50"}`}
+                        value={adminPassword}
+                        onChange={(e) => setAdminPassword(e.target.value)}
+                    />
+                    <GiPadlock className={`absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-sm sm:text-lg`} />
+                    <div className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 cursor-pointer opacity-30 hover:opacity-100"
+                        onClick={() => setShowPassword(!showPassword)}>
+                        {showPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
+                    </div>
+                </div>
+            </div>
+
+            {/* Confirm */}
+            <div className="group">
+                <label className="block text-[10px] sm:text-xs uppercase tracking-widest font-black mb-1 opacity-50 ml-1">Confirm</label>
+                <div className="relative">
+                    <input type="password" placeholder="Repeat password"
+                        className={`w-full bg-transparent p-2.5 sm:p-3 pl-9 sm:pl-10 rounded-xl border-b-2 text-xs sm:text-sm outline-none
+${theme === "Dark" ? "border-white/10 focus:border-blue-500 bg-white/5" : "border-black/5 focus:border-blue-700 bg-gray-50"}`}
+                        value={confirmpass}
+                        onChange={(e) => setConfirmpass(e.target.value)}
+                    />
+                    <GiDialPadlock className={`absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-sm sm:text-lg`} />
+                </div>
+            </div>
         </div>
 
-        {/* Login Link */}
-        <p className={`mt-6 text-center text-sm 
-          ${theme === "Dark" ? "text-gray-300" : "text-gray-600"}`}>
-          Already have an account?{" "}
-          <Link href="/allpages/user/login" className="text-blue-500 hover:underline font-medium">
-            Log In
-          </Link>
-        </p>
-      </div>
+        {/* Button */}
+        <div className="mt-6 sm:mt-8">
+            <button
+                onClick={registerUser}
+                className={`w-full group flex items-center justify-center p-3 sm:p-4 text-xs sm:text-sm font-black uppercase tracking-widest rounded-2xl shadow-xl transition-all hover:scale-[1.02] active:scale-95
+${theme === "Dark"
+                        ? "bg-gradient-to-r from-blue-700 to-blue-500"
+                        : "bg-gradient-to-r from-blue-600 to-blue-400"} text-white`}>
+                <span>Create Account</span>
+                <div className="ml-2 transition-transform duration-500 group-hover:translate-x-2">→</div>
+            </button>
+        </div>
+
+        {/* Footer */}
+        <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-white/5 text-center">
+            <p className={`text-[10px] sm:text-[11px] uppercase tracking-widest ${theme === "Dark" ? "text-gray-500" : "text-gray-400"}`}>
+                Already registered?{" "}
+                <Link href="/allpages/user/login" className="text-blue-500 hover:text-blue-400 font-black ml-1">
+                    Log In
+                </Link>
+            </p>
+        </div>
     </div>
+</div>
   );
 };
 

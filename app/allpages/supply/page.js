@@ -616,24 +616,65 @@ const Suppliers = () => {
                             </button>
                         ))}
 
-                        {!suppliers &&
-                            <div>
-                                <div className=" justify-center flex sm:mt-20">
-                                    <FaTruck className={` text-3xl 
-                                      ${theme === "Dark"
-                                            ? " text-white"
-                                            : " text-black "
-                                        }`
-                                    } />
-                                </div>
-                                <div className=" justify-center flex">
+                      {(!suppliers || suppliers.length === 0) && (
+    <div className="flex flex-col items-center justify-center py-24 w-full overflow-hidden">
+        
+        {/* Logistics Rhythm Container */}
+        <div className="relative mb-12">
+            
+            {/* Soft Background Glow - The "Supply Chain" Aura */}
+            <div className={`absolute inset-0 scale-[2] blur-[70px] opacity-20 animate-[pulse_5s_ease-in-out_infinite]
+                ${theme === "Dark" ? "bg-blue-400" : "bg-blue-600"}`}></div>
 
-                                    <h1 className="text-md sm:text-xl mt-2">
-                                        No Suppliers Added
-                                    </h1>
-                                </div>
-                            </div>
-                        }
+            {/* Supplier Truck Icon - Horizontal "Delivery" Rhythm */}
+            <div className="relative z-10 animate-[truckSlide_4s_ease-in-out_infinite] group">
+                <FaTruck
+                    className={`text-7xl transition-transform duration-500 group-hover:scale-110 
+                    ${theme === "Dark" ? "text-white/90" : "text-blue-700"}`}
+                />
+                
+                {/* Minimalist Accent - Trailing Speed Mark */}
+                <div className="absolute -left-4 top-1/2 -translate-y-1/2 opacity-0 animate-[ping_2s_infinite]">
+                    <div className={`w-2 h-2 rounded-full ${theme === "Dark" ? "bg-blue-300" : "bg-blue-500"}`}></div>
+                </div>
+            </div>
+        </div>
+
+        {/* Text Section */}
+        <div className="text-center px-4 max-w-md">
+            
+            {/* Your Exact Wording */}
+            <h1 className={`text-2xl sm:text-3xl font-black tracking-tight opacity-0 animate-[fadeInSlide_0.8s_ease-out_forwards]
+                ${theme === "Dark" ? "text-white" : "text-gray-900"}`}>
+                No Suppliers Added
+            </h1>
+            
+            {/* The "Road" Divider */}
+            <div className={`h-[3px] w-0 mx-auto my-5 bg-blue-500 animate-[growLine_1.2s_ease-in-out_0.4s_forwards]`}></div>
+
+            <p className={`text-sm font-medium leading-relaxed opacity-0 animate-[fadeInSlide_0.8s_ease-out_0.7s_forwards]
+                ${theme === "Dark" ? "text-gray-400" : "text-gray-500"}`}>
+                Your supply network is empty. Connect with vendors to start managing your kitchen and hotel resources.
+            </p>
+        </div>
+
+        {/* Custom Logistics Keyframes */}
+        <style jsx>{`
+            @keyframes truckSlide {
+                0%, 100% { transform: translateX(-10px); }
+                50% { transform: translateX(10px); }
+            }
+            @keyframes fadeInSlide {
+                from { opacity: 0; transform: translateY(20px); filter: blur(10px); }
+                to { opacity: 1; transform: translateY(0); filter: blur(0); }
+            }
+            @keyframes growLine {
+                from { width: 0; }
+                to { width: 120px; }
+            }
+        `}</style>
+    </div>
+)}
 
                     </div>
                 </aside>
@@ -661,25 +702,69 @@ const Suppliers = () => {
                         ))}
 
 
-                        {!filteredDates &&
-                            <div>
-                                <div className=" justify-center flex sm:mt-20">
-                                    <FaClock className={`text-3xl 
-                                    ${theme === "Dark"
-                                            ? " text-white"
-                                            : " text-black "
-                                        }`
-                                    }
-                                    />
-                                </div>
-                                <div className=" justify-center flex">
+                   {(!filteredDates || filteredDates.length === 0) && (
+    <div className="flex flex-col items-center justify-center py-20 w-full overflow-hidden animate-in fade-in duration-1000">
+        
+        {/* --- Time-Loop Rhythm Container --- */}
+        <div className="relative mb-10">
+            
+            {/* Soft Background Pulse */}
+            <div className={`absolute inset-0 scale-[2] blur-[60px] opacity-20 animate-[pulse_5s_ease-in-out_infinite]
+                ${theme === "Dark" ? "bg-blue-400" : "bg-blue-600"}`}></div>
+            
+            {/* Rotating Orbit Ring */}
+            <div className={`absolute inset-0 -m-4 rounded-full border-2 border-dashed opacity-10 animate-[spin_10s_linear_infinite]
+                ${theme === "Dark" ? "border-white" : "border-blue-700"}`}></div>
 
-                                    <h1 className="text-md sm:text-lg mt-2">
-                                        Choose Supplier / No received Date
-                                    </h1>
-                                </div>
-                            </div>
-                        }
+            {/* Main Clock Icon - Smooth Floating + Subtle Rotation */}
+            <div className="relative z-10 animate-[timeFloat_4s_ease-in-out_infinite]">
+                <FaClock
+                    className={`text-7xl transition-all duration-500 
+                    ${theme === "Dark" ? "text-white/90" : "text-blue-700"}`}
+                />
+                
+                {/* Secondary pulsing hand/dot */}
+                <div className="absolute top-0 right-0">
+                    <div className={`w-3 h-3 rounded-full animate-ping ${theme === "Dark" ? "bg-blue-300" : "bg-blue-500"}`}></div>
+                </div>
+            </div>
+        </div>
+
+        {/* --- Text Section --- */}
+        <div className="text-center px-6">
+            
+            {/* Your Exact Wording */}
+            <h1 className={`text-lg sm:text-xl font-black tracking-tight opacity-0 animate-[fadeInSlide_0.8s_ease-out_forwards]
+                ${theme === "Dark" ? "text-white" : "text-gray-900"}`}>
+                Choose Supplier / No received Date
+            </h1>
+            
+            {/* Growth Line Divider */}
+            <div className={`h-[2px] w-0 mx-auto my-4 bg-blue-500 animate-[growLine_1.2s_ease-in-out_0.4s_forwards]`}></div>
+
+            <p className={`text-[10px] uppercase tracking-[0.3em] font-bold opacity-0 animate-[fadeInSlide_0.8s_ease-out_0.7s_forwards]
+                ${theme === "Dark" ? "text-gray-500" : "text-gray-400"}`}>
+                Waiting for delivery history
+            </p>
+        </div>
+
+        {/* --- Custom Rhythm Keyframes --- */}
+        <style jsx>{`
+            @keyframes timeFloat {
+                0%, 100% { transform: translateY(0px) rotate(0deg); }
+                50% { transform: translateY(-15px) rotate(5deg); }
+            }
+            @keyframes fadeInSlide {
+                from { opacity: 0; transform: translateY(15px); filter: blur(5px); }
+                to { opacity: 1; transform: translateY(0); filter: blur(0); }
+            }
+            @keyframes growLine {
+                from { width: 0; }
+                to { width: 70px; }
+            }
+        `}</style>
+    </div>
+)}
 
                     </div>
                 </aside>
@@ -834,24 +919,64 @@ const Suppliers = () => {
                                     ))}
                             </tbody>
                         </table>
-                        {!filteredItems &&
-                            <div>
-                                <div className=" justify-center flex sm:mt-20 mt-10">
-                                    <FaBoxOpen className={` text-4xl 
-                                ${theme === "Dark"
-                                            ? " text-white"
-                                            : " text-black "
-                                        }`
-                                    } />
-                                </div>
-                                <div className=" justify-center flex">
+                      {(!filteredItems || filteredItems.length === 0) && (
+    <div className="flex flex-col items-center justify-center py-24 w-full overflow-hidden animate-in fade-in duration-1000">
+        
+        {/* --- Pulse Rhythm Container --- */}
+        <div className="relative mb-12">
+            
+            {/* The "Waiting" Ripples */}
+            <div className={`absolute inset-0 scale-[2.5] blur-[80px] opacity-20 animate-[pulse_4s_ease-in-out_infinite]
+                ${theme === "Dark" ? "bg-blue-400" : "bg-blue-600"}`}></div>
+            
+            {/* Double Ping Rings */}
+            <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full border animate-ping opacity-20
+                ${theme === "Dark" ? "border-blue-300" : "border-blue-500"}`}></div>
 
-                                    <h1 className="text-md sm:text-xl mt-2">
-                                        Choose Date / No Items Recieved This Day
-                                    </h1>
-                                </div>
-                            </div>
-                        }
+            {/* Main Box Icon - Floating Rhythm */}
+            <div className="relative z-10 animate-[float_3.5s_ease-in-out_infinite]">
+                <FaBoxOpen
+                    className={`text-7xl transition-transform duration-500 
+                    ${theme === "Dark" ? "text-white/90" : "text-blue-700"}`}
+                />
+            </div>
+        </div>
+
+        {/* --- Text Section --- */}
+        <div className="text-center px-6 max-w-lg">
+            
+            {/* Your Exact Wording */}
+            <h1 className={`text-xl sm:text-2xl font-black tracking-tight opacity-0 animate-[fadeInSlide_0.8s_ease-out_forwards]
+                ${theme === "Dark" ? "text-white" : "text-gray-900"}`}>
+                Choose Date / No Items Recieved This Day
+            </h1>
+            
+            {/* Rhythm Line */}
+            <div className={`h-[3px] w-0 mx-auto my-5 bg-blue-500 animate-[growLine_1.2s_ease-in-out_0.4s_forwards]`}></div>
+
+            <p className={`text-[10px] uppercase tracking-[0.4em] font-bold opacity-0 animate-[fadeInSlide_0.8s_ease-out_0.7s_forwards]
+                ${theme === "Dark" ? "text-gray-500" : "text-gray-400"}`}>
+                Awaiting chronological data
+            </p>
+        </div>
+
+        {/* --- Custom Rhythm Keyframes --- */}
+        <style jsx>{`
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-20px); }
+            }
+            @keyframes fadeInSlide {
+                from { opacity: 0; transform: translateY(15px); filter: blur(8px); }
+                to { opacity: 1; transform: translateY(0); filter: blur(0); }
+            }
+            @keyframes growLine {
+                from { width: 0; }
+                to { width: 100px; }
+            }
+        `}</style>
+    </div>
+)}
 
                     </div>
                 </section>
